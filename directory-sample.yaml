@@ -1,0 +1,124 @@
+repository: 'namahu/study-ecsite'
+current_files:
+  - '.gitignore'
+  - 'README.md'
+data:
+  - issue: 'namahu/study-ecsite#1'
+    title: 'Next.js + ShopifyでB2CヘッドレスECを構築する（親チケット）'
+    current_related_files:
+      - 'README.md'
+    candidate_files:
+      - 'README.md'
+      - 'docs/architecture.md'
+      - 'docs/tasks/headless-ec.md'
+      - 'package.json'
+      - 'next.config.ts'
+      - '.env.example'
+
+  - issue: 'namahu/study-ecsite#2'
+    title: 'Shopifyストア初期設定'
+    current_related_files: []
+    candidate_files:
+      - 'docs/shopify-setup.md'
+      - '.env.local'
+      - '.env.example'
+      - 'src/lib/shopify/client.ts'
+      - 'src/lib/shopify/config.ts'
+      - 'src/lib/shopify/types.ts'
+
+  - issue: 'namahu/study-ecsite#3'
+    title: 'Next.jsプロジェクト基盤構築'
+    current_related_files: []
+    candidate_files:
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'eslint.config.js'
+      - '.prettierrc'
+      - 'next.config.ts'
+      - 'src/app/layout.tsx'
+      - 'src/app/page.tsx'
+      - 'src/components/layout/Header.tsx'
+      - 'src/components/layout/Footer.tsx'
+
+  - issue: 'namahu/study-ecsite#4'
+    title: 'Shopify Storefront APIクライアント実装'
+    current_related_files: []
+    candidate_files:
+      - 'src/lib/shopify/client.ts'
+      - 'src/lib/shopify/queries.ts'
+      - 'src/lib/shopify/mutations.ts'
+      - 'src/lib/shopify/fragments.ts'
+      - 'src/lib/shopify/types.ts'
+      - 'src/lib/shopify/cart.ts'
+      - 'src/lib/shopify/products.ts'
+
+  - issue: 'namahu/study-ecsite#5'
+    title: '商品一覧・商品詳細ページの実装'
+    current_related_files: []
+    candidate_files:
+      - 'src/app/products/page.tsx'
+      - 'src/app/products/[handle]/page.tsx'
+      - 'src/components/product/ProductGrid.tsx'
+      - 'src/components/product/ProductCard.tsx'
+      - 'src/components/product/ProductDetail.tsx'
+      - 'src/components/product/ProductGallery.tsx'
+      - 'src/components/product/VariantSelector.tsx'
+      - 'src/lib/shopify/products.ts'
+
+  - issue: 'namahu/study-ecsite#6'
+    title: 'カート・Checkout遷移機能の実装'
+    current_related_files: []
+    candidate_files:
+      - 'src/app/cart/page.tsx'
+      - 'src/components/cart/CartDrawer.tsx'
+      - 'src/components/cart/CartList.tsx'
+      - 'src/components/cart/CartItem.tsx'
+      - 'src/components/cart/CartSummary.tsx'
+      - 'src/features/cart/store.ts'
+      - 'src/features/cart/hooks/useCart.ts'
+      - 'src/lib/shopify/cart.ts'
+
+  - issue: 'namahu/study-ecsite#7'
+    title: '検索・絞り込み・並び替え機能の実装'
+    current_related_files: []
+    candidate_files:
+      - 'src/components/search/SearchBox.tsx'
+      - 'src/components/search/FilterPanel.tsx'
+      - 'src/components/search/SortSelect.tsx'
+      - 'src/features/search/useSearchParams.ts'
+      - 'src/app/products/page.tsx'
+      - 'src/lib/shopify/products.ts'
+
+  - issue: 'namahu/study-ecsite#8'
+    title: 'SEO対応・パフォーマンス最適化'
+    current_related_files: []
+    candidate_files:
+      - 'src/app/layout.tsx'
+      - 'src/app/robots.ts'
+      - 'src/app/sitemap.ts'
+      - 'src/app/products/[handle]/page.tsx'
+      - 'src/lib/seo.ts'
+      - 'next.config.ts'
+
+  - issue: 'namahu/study-ecsite#9'
+    title: '計測・法務・基礎運用の整備'
+    current_related_files: []
+    candidate_files:
+      - 'src/components/analytics/GAProvider.tsx'
+      - 'src/lib/analytics/ga4.ts'
+      - 'src/app/terms/page.tsx'
+      - 'src/app/privacy/page.tsx'
+      - 'src/app/legal/page.tsx'
+      - '.env.example'
+      - 'README.md'
+
+  - issue: 'namahu/study-ecsite#10'
+    title: 'テスト・本番デプロイ・リリースチェック'
+    current_related_files: []
+    candidate_files:
+      - 'vercel.json'
+      - 'playwright.config.ts'
+      - 'tests/e2e/cart.spec.ts'
+      - 'tests/e2e/checkout.spec.ts'
+      - '.github/workflows/ci.yml'
+      - 'README.md'
