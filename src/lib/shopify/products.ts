@@ -124,11 +124,12 @@ export interface ProductListResponse {
  */
 const PRODUCTS_QUERY = `
   query GetProducts(
-    $first: Int!
+    $first: Int
     $after: String
     $before: String
+    $last: Int
   ) {
-    products(first: $first, after: $after, before: $before) {
+    products(first: $first, after: $after, before: $before, last: $last) {
       pageInfo {
         hasNextPage
         hasPreviousPage
@@ -274,15 +275,20 @@ export async function getProducts(
   after?: string,
   before?: string,
 ): Promise<ProductListResponse> {
-  const variables: ShopifyRequestVariables = {
-    first,
-  };
+  const variables: ShopifyRequestVariables = {};
 
+  // Relay ページネーション仕様:
+  // - after + first: 前方ページネーション
+  // - before + last: 後方ページネーション
   if (after) {
+    variables.first = first;
     variables.after = after;
-  }
-  if (before) {
+  } else if (before) {
+    variables.last = first;
     variables.before = before;
+  } else {
+    // 初回: first でデータ取得
+    variables.first = first;
   }
 
   type GetProductsResponse = {

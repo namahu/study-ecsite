@@ -26,12 +26,14 @@ export async function generateMetadata({
     };
   }
 
+  const description = product.description?.trim() ?? '';
+
   return {
     title: product.title,
-    description: product.description.substring(0, 160),
+    description: description.substring(0, 160),
     openGraph: {
       title: product.title,
-      description: product.description,
+      description,
       images: product.images[0]
         ? [
             {

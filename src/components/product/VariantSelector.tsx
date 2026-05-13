@@ -18,6 +18,16 @@ export function VariantSelector({
   selectedVariantId,
   onSelectVariant,
 }: VariantSelectorProps) {
+  const selectedVariant =
+    variants.find((variant) => variant.id === selectedVariantId) ?? variants[0];
+
+  const selectedOptions = new Map(
+    selectedVariant?.selectedOptions.map((option) => [
+      option.name,
+      option.value,
+    ]) ?? [],
+  );
+
   // バリエーションからオプション値を抽出
   // 例：selectedOptions = [{ name: 'Size', value: 'L' }]
   const optionNames = Array.from(
@@ -48,16 +58,17 @@ export function VariantSelector({
             </label>
             <div className="flex flex-wrap gap-2">
               {optionValues.map((value) => {
-                // この値を持つバリエーションを検索
-                const variant = variants.find(
-                  (v) =>
-                    v.selectedOptions.some(
-                      (opt) =>
-                        opt.name === optionName && opt.value === value,
-                    ),
+                const nextSelection = new Map(selectedOptions);
+                nextSelection.set(optionName, value);
+
+                const variant = variants.find((candidateVariant) =>
+                  candidateVariant.selectedOptions.every(
+                    (option) =>
+                      nextSelection.get(option.name) === option.value,
+                  ),
                 );
 
-                const isSelected = variant?.id === selectedVariantId;
+                const isSelected = selectedOptions.get(optionName) === value;
 
                 return (
                   <button
